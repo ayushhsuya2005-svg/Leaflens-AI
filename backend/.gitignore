@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+env/
+
+# Logs
+*.log
+out.log
+
+# Test / scratch files
+test_*.py
+check_weights.py
+fix_weights.py
+test_build.py
+test_load.py
+test_loader.py
+pred_out.txt
+pred_out2.txt
+test_out.txt
+test_loader_out.txt

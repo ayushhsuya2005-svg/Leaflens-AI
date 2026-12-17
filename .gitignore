@@ -1,0 +1,91 @@
+# ============================================================
+#  LeafLens AI — .gitignore
+# ============================================================
+
+# ── Python / Backend ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-selfcheck.json
+.cache/
+
+# ── Jupyter / IPython ───────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── TensorFlow / ML ─────────────────────────────────────────
+*.h5
+*.keras
+*.ckpt
+*.ckpt.index
+*.ckpt.data-*
+checkpoint
+saved_model/
+logs/
+mlruns/
+
+# ── Node / Frontend ─────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Build Outputs ───────────────────────────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ── Environment & Secrets ───────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.production
+*.env
+
+# ── OS / Editor ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Logs & Temp ─────────────────────────────────────────────
+*.log
+*.log.*
+out.log
+pred_out*.txt
+test_out*.txt
+test_loader_out*.txt
+tmp/
+temp/
+.tmp/
+
+# ── Testing / Debug Scripts ─────────────────────────────────
+backend/check_weights.py
+backend/fix_weights.py
+backend/test_build.py
+backend/test_load.py
+backend/test_loader.py
+backend/test_pred.py
+backend/model_config.json

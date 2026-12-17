@@ -1,0 +1,56 @@
+# ═══════════════════════════════════════════════════════════════
+#  LeafLens AI — Docker Compose
+#  Runs: FastAPI Backend (port 8000) + React Frontend (port 80)
+#
+#  Usage:
+#    docker compose up --build          # Build and start all services
+#    docker compose up -d               # Start in detached mode
+#    docker compose down                # Stop all services
+#    docker compose logs -f backend     # Stream backend logs
+# ═══════════════════════════════════════════════════════════════
+
+services:
+
+  # ── FastAPI + TensorFlow CNN Backend ──────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: leaflens-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the model file at the path main.py expects: /model_original.h5
+      - ./model_original.h5:/model_original.h5:ro
+    environment:
+      - TF_ENABLE_ONEDNN_OPTS=0
+      - TF_CPP_MIN_LOG_LEVEL=2
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s   # TensorFlow takes time to load on first start
+    networks:
+      - leaflens-net
+
+  # ── React + Nginx Frontend ────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: leaflens-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - leaflens-net
+
+# ── Shared Network ────────────────────────────────────────────
+networks:
+  leaflens-net:
+    driver: bridge

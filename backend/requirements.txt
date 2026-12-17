@@ -1,0 +1,6 @@
+fastapi[standard]
+uvicorn
+tensorflow
+Pillow
+python-multipart
+numpy
